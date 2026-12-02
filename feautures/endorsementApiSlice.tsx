@@ -6,7 +6,9 @@ import { EndorsementDataType } from "../interfaces/interfaces";
 // Define a service using a base URL and expected endpoints
 export const endorsementApi = createApi({
   reducerPath: "endorsementApi",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://kasunscorner.vercel.app" }),
+  // Same-origin: the API routes live in this Next.js app, so this works
+  // on localhost and on the deployed site without CORS.
+  baseQuery: fetchBaseQuery({ baseUrl: "/" }),
   tagTypes: ["Endorsements"],
   endpoints: (builder) => ({
     getEndorsements: builder.query<EndorsementDataType[], void>({
