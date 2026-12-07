@@ -79,3 +79,106 @@ code{
 pre code{
   background-color: black;
 }
+
+/* Blog post content (rendered markdown).
+   Tailwind's base styles reset headings, lists and quotes,
+   so they are styled again here for posts only. */
+.post-content {
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+
+.post-content p {
+  margin: 1rem 0;
+}
+
+.post-content h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #68d391;
+}
+
+.post-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.75rem;
+  color: #e8a6a7;
+}
+
+.post-content strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.post-content a {
+  color: #68d391;
+  text-decoration: underline;
+}
+
+.post-content ul,
+.post-content ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.post-content ul {
+  list-style: disc;
+}
+
+.post-content ol {
+  list-style: decimal;
+}
+
+.post-content li {
+  margin: 0.4rem 0;
+}
+
+.post-content li::marker {
+  color: #68d391;
+}
+
+.post-content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 4px solid #68d391;
+  background-color: #333333;
+  border-radius: 0 8px 8px 0;
+}
+
+.post-content blockquote p {
+  margin: 0.5rem 0;
+}
+
+.post-content hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid #4a4a4a;
+}
+
+.post-content table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #4a4a4a;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-content th {
+  background-color: #333333;
+  color: #68d391;
+}
+
+.post-content :not(pre) > code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background-color: #444444;
+}

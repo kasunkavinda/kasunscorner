@@ -52,7 +52,9 @@ function Skillbox() {
     <div>
       <h1 className={classses.skillboxheader}>Skills</h1>
 
-      <div className={`relative pt-1 border ${classses.skillboxx}`}>
+      <div
+        className={`relative pt-1 border grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 ${classses.skillboxx}`}
+      >
         {SKILLS.map(({ name, level }) => (
           <div key={name}>
             <span className="text-xs font-semibold inline-block py-1 uppercase rounded-full text-teal-600 bg-teal-200">

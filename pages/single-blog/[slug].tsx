@@ -33,7 +33,7 @@ export async function getStaticProps({ params: { slug } }) {
 }
 
 export default function PostPage({
-  frontmatter: { title, date, cover_image },
+  frontmatter: { title, date, cover_image, cover_width, cover_height },
   slug,
   content,
 }) {
@@ -48,9 +48,9 @@ export default function PostPage({
             <div className="md:max-w-3xl max-w-md mt-4 postImage" style={{position:"relative"}}>
               <Image
                 src={cover_image}
-                alt="Asynchronous javascript post image"
-                width={2400}
-                height={1598}
+                alt={title}
+                width={cover_width || 2400}
+                height={cover_height || 1598}
                 objectFit="cover"
                 loading='lazy'
               ></Image>
@@ -58,7 +58,7 @@ export default function PostPage({
             <h1 className="text-3xl pt-4 text-center">{title}</h1>
             <p className="text-center">{date}</p>
             <div
-              className="my-8"
+              className="my-8 post-content"
               dangerouslySetInnerHTML={{ __html: marked(content) }}
             ></div>
           </div>

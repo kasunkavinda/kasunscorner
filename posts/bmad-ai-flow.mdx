@@ -1,103 +1,87 @@
 ---
-title: "I Stopped Asking AI to Build My App (BMAD Changed How I Work)"
-date: "December 2 2026"
-excerpt: "My AI-built projects kept falling apart. Here's the workflow that fixed it."
-cover_image: "/images/posts/img2.jpg"
+title: "BMAD Method: Giving AI Development a Memory"
+date: "December 7 2026"
+excerpt: "New AI chat. Same project. Explaining everything all over again. Sound familiar?"
+cover_image: "/images/posts/bmad.jpeg"
+cover_width: 1254
+cover_height: 1254
 ---
 
-> ## **I Stopped Asking AI to Build My App**
+> 💬 **New AI chat. Same project. Explaining everything all over again.**
+>
+> *Sound familiar?*
 
-<br/>
+Your requirements, technical decisions and previous discussions should be **saved and reusable**, so the next session can pick up where you left off.
 
-Be honest. How many times have you typed something like this into an AI assistant?
+That’s what makes **BMAD Method** interesting to me, and it’s what caught my attention during a recent workshop. It gives that context a structure and brings in specialized agents for tasks such as analysis, planning, architecture and development. Each agent can build on the relevant context from earlier work, helping keep the project consistent as it moves forward.
 
-```text
-Build me a full-stack app for booking appointments
-```
+---
 
-I've done it more times than I'd like to admit. And it always goes the same way.
+## 🧠 What is BMAD?
 
-The first five minutes feel like magic 🪄. Then you ask for one more feature, and something else breaks. You fix that, and two more things break. An hour later you're reading code you didn't write, for a feature you never properly explained.
+BMAD stands for **B**reakthrough **M**ethod for **A**gile AI-**D**riven Development.
 
-The problem wasn't the AI. **The problem was me skipping every step a real team does before writing code.**
+It’s an open-source framework that brings **specialist AI agents** and **structured workflows** into the development process. You use it alongside tools such as Claude Code, Cursor etc.
 
-That's where BMAD comes in.
+The idea is to give different parts of the work a clear focus. Here’s a small example:
 
-<br/>
+| Agent | Focus |
+| --- | --- |
+| 🔍 **Analyst** | Explore the problem and clarify requirements |
+| 📋 **Product Manager** | Define the scope, priorities and expected behaviour |
+| 🏗️ **Architect** | Work through the technical design and important decisions |
+| 💻 **Developer** | Implement the work using the agreed requirements and architecture |
 
-## So what is BMAD?
+> 💡 **The key idea:** the workflow carries those decisions forward through documents and development tasks, giving later steps context to work from.
 
-**BMAD** stands for *Breakthrough Method for Agile AI-Driven Development*. Fancy name, simple idea:
+---
 
-> Instead of one AI doing everything, you get a small team of AI agents, each with one job.
+## 🧪 A real-world example
 
-Just like a real dev team. Here's who's on it:
+Imagine adding **subscriptions** to a SaaS application. Before implementation, you need answers about:
 
-* 🔍 **Mary** (Analyst): does the research
-* 📋 **John** (Product Manager): writes the requirements (the PRD)
-* 🎨 **Sally** (UX Designer): figures out how it looks and feels
-* 🏗️ **Winston** (Architect): makes the tech decisions
-* 🗂️ **Sofia** (Product Owner): breaks the work into stories
-* 💻 **Amelia** (Developer): writes the code, one story at a time
+1. **Billing cycles**: monthly, yearly, or both?
+2. **Failed payments**: retry, notify, or downgrade?
+3. **Cancellations**: immediately, or at the end of the period?
+4. **Access restrictions**: what does each plan unlock?
+5. **Upgrades**: what happens mid-cycle?
 
-Yes, they have names. Yes, it's a bit fun. 😄
+Skip these and they come back later as bugs. A structured workflow gives those questions **a place to be addressed and stored**, before a single line of code is written.
 
-<br/>
+---
 
-## How I actually use it
+## ✅ The advantages I see
 
-Here's my flow from idea to code:
+### 1. Earlier clarity
+Working through requirements could expose missing scenarios **before they become code**.
 
-**💡 Idea**: I throw a rough idea at it and let it poke holes in it. Some ideas don't survive. That's a good thing.
+### 2. More consistent implementation
+Written decisions give the developer agent **something concrete to follow**.
 
-**📋 PRD**: John turns the idea into clear requirements. Who is it for? What must it do? What's out of scope?
+### 3. Easier review
+You can compare the implementation against the **intended behaviour**.
 
-**🎨 + 🏗️ Design & architecture**: Sally sorts out the UX, and Winston decides the stack and the data model.
+### 4. Support for solo developers
+The different roles provide prompts to consider product and architecture questions that are **easy to rush past**.
 
-**🗂️ Stories**: Sofia slices everything into small stories, each one small enough to build and test on its own.
+---
 
-**💻 Build**: Amelia picks up *one* story and goes through **plan → code → review → verify**.
+## 🎯 When would I use it?
 
-**🔁 Repeat**: Next story. Then the next one.
+| ✅ Worth it | ⚡ Keep it lightweight |
+| --- | --- |
+| Features with several moving parts | Simple, well-understood changes |
+| Work that spans many sessions | Quick fixes and small tweaks |
+| Decisions you’ll need to revisit later | One-off experiments |
 
-The key thing: every step writes a document, and the next step reads it. So when the developer agent starts a story, it already knows the requirements, the design and the architecture. **No guessing.**
+---
 
-<br/>
+## 🗣️ My take
 
-## What changed for me
+BMAD’s value depends on **how thoughtfully you use it**. I’d consider it for features with several moving parts, while keeping simpler changes lightweight.
 
-✅ **Less "wait, that's not what I meant."** The requirements are written down before any code exists.
+> ⚠️ **It doesn’t replace you.** You still need engineering judgement, tests and someone willing to question the output.
 
-✅ **The AI stops forgetting things.** Context lives in files, not in a chat that gets too long.
+---
 
-✅ **Smaller, safer changes.** One story at a time means when something breaks, I know exactly where.
-
-✅ **I'm still the boss.** I read and approve each document before moving on.
-
-Bonus: there's a **"party mode"** where several agents argue about a decision together. It's surprisingly useful (and kind of entertaining).
-
-<br/>
-
-## Want to try it?
-
-It's open source: [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
-
-Install it in your project:
-
-```bash
-npx bmad-method install
-```
-
-Then open your AI assistant (I use Claude Code) and just ask the **bmad** agent *"where do I start?"* It'll guide you from there.
-
-<br/>
-
-## TL;DR
-
-Stop asking AI to build the whole app.
-
-Plan first, then ask it to build **the next story**. 🚀
-
-<br/>
-
-*Have you tried BMAD or another AI workflow? Let me know through the Contact Me page, I'd love to hear how you work.*
+🔗 **Want to explore it?** BMAD is open source: [github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)

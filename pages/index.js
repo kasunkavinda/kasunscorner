@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="px-4">
       <Header />
-      <div className="mt-12 sm:w-1/2 md:w-1/4 m-auto">
+      <div className="mt-12 sm:w-3/4 md:w-1/2 m-auto">
         <Skillbox />
       </div>
       <div className="my-12 md:w-1/2 m-auto">

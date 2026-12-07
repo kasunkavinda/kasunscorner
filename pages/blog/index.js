@@ -45,9 +45,9 @@ export default function Blog({ posts }) {
               <div className="max-w-2xl" style={{position:"relative"}}>
                 <Image
                   src={post.frontmatter.cover_image}
-                  alt="Asynchronous javascript post image"
-                  width={2400}
-                  height={1598}
+                  alt={post.frontmatter.title}
+                  width={post.frontmatter.cover_width || 2400}
+                  height={post.frontmatter.cover_height || 1598}
                   objectFit="cover"
                   loading='lazy'
                 ></Image>
