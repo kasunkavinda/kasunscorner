@@ -48,13 +48,16 @@ export default function Blog({ posts }) {
                   alt={post.frontmatter.title}
                   width={post.frontmatter.cover_width || 2400}
                   height={post.frontmatter.cover_height || 1598}
-                  objectFit="cover"
-                  loading='lazy'
+                  style={{ objectFit: "cover", width: "100%", height: "auto" }}
+                  loading="lazy"
                 ></Image>
               </div>
               <p className="my-2">{post.frontmatter.excerpt}</p>
-              <Link href={`/single-blog/${post.slug}`}>
-                <a className="bg-green-400 p-2 text-white rounded">Read More</a>
+              <Link
+                href={`/single-blog/${post.slug}`}
+                className="bg-green-400 p-2 text-white rounded"
+              >
+                Read More
               </Link>
             </div>
           ))}

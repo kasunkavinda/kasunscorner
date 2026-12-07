@@ -42,8 +42,8 @@ export default function PostPage({
       <div className="container mx-auto">
         <div className="grid justify-items-center">
           <div className="my-6 max-w-sm md:max-w-3xl">
-            <Link href="/blog">
-              <a className="bg-green-400 p-2 text-white rounded">Go Back</a>
+            <Link href="/blog" className="bg-green-400 p-2 text-white rounded">
+              Go Back
             </Link>
             <div className="md:max-w-3xl max-w-md mt-4 postImage" style={{position:"relative"}}>
               <Image
@@ -51,8 +51,8 @@ export default function PostPage({
                 alt={title}
                 width={cover_width || 2400}
                 height={cover_height || 1598}
-                objectFit="cover"
-                loading='lazy'
+                style={{ objectFit: "cover", width: "100%", height: "auto" }}
+                loading="lazy"
               ></Image>
             </div>
             <h1 className="text-3xl pt-4 text-center">{title}</h1>

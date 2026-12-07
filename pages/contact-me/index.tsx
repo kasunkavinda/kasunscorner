@@ -62,7 +62,12 @@ const Contact = ()=> {
           <h1 className="text-4xl font-extrabold">Say Hello!</h1>
         </div>
         <div className="m-auto" style={{ width: "20rem" }}>
-          <Image src={contactMe} placeholder="blur" alt="My photo" />
+          <Image
+            src={contactMe}
+            placeholder="blur"
+            alt="My photo"
+            style={{ width: "100%", height: "auto" }}
+          />
         </div>
         <div className="sm:w-3/4 m-auto">
           <p className="text-center px-4">
